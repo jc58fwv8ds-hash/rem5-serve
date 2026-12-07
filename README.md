@@ -1,0 +1,18 @@
+# rem5-serve
+
+The installed form of the rem5 `llama-server` that Local Factory runs for Qwen4-35B-A3B (OpenAI-compatible on
+`127.0.0.1:8088`, Apple Silicon, macOS).
+
+- `serve.sh`: starts, stops and reports on the server (`serve.sh start | stop | status`). Context 49,152 tokens, one slot,
+  flash attention, the image projector loaded, a 1 GiB RAM prompt cache and a 32 GiB SSD prompt cache, and a guard that
+  stops the server when its own memory passes 6,656 MB.
+- The binaries are attached to the release as `rem5-serve-bin-macos-arm64.tar.gz`. Unpack them into `bin/` next to
+  `serve.sh`. They need Homebrew's `openssl@4`.
+
+Source: branch [`rem5`](https://github.com/jc58fwv8ds-hash/llama.cpp/tree/rem5) of the llama.cpp fork, built at commit
+`b6457e962` with `scripts/rem5/install.sh`. Operations notes: `scripts/rem5/README.md` on that branch.
+
+Model files are not included: `~/Models/qwen4-35b-a3b-uncensored/Qwen4-35B-A3B-Uncensored-AD-Q4_K_M.gguf` and
+`mmproj-Qwen4-35B-A3B-F16.gguf`.
+
+License: MIT, as llama.cpp (see `LICENSE`).
