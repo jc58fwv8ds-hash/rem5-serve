@@ -21,24 +21,31 @@ License: MIT, as llama.cpp (see `LICENSE`).
 
 Speed alone is misleading: the faster entries below run a censored official
 checkpoint or a more aggressive quantization. rem5 runs the uncensored
-checkpoint at near-lossless accuracy (top-1 agreement 98.92%).
+checkpoint. The Imprint bar shows the low end of its measured range, not
+the best case.
 
 ```mermaid
 xychart-beta
     title "Decode speed, normal tasks (tok/s, higher is faster)"
-    x-axis ["Imprint*", "Splash*", "rem5 (uncensored)"]
+    x-axis ["Imprint* 110-164", "Splash*", "rem5 (uncensored)"]
     y-axis "tok/s" 0 --> 180
-    bar [164, 74.6, 40]
+    bar [110, 74.6, 40]
 ```
+
+Accuracy is only charted where it was measured on the same basis
+(top-1 agreement). No comparable figure was measured for Imprint or
+Splash, so they are not ranked here.
 
 ```mermaid
 xychart-beta
     title "Accuracy, top-1 agreement (%, higher is better)"
-    x-axis ["rem5"]
-    y-axis "%" 85 --> 100
-    bar [98.92]
+    x-axis ["rem5 PLE Q8", "rem5 + ngram (pre-Q8)"]
+    y-axis "%" 0 --> 100
+    bar [98.92, 97.22]
 ```
 
 \* Different checkpoint / quantization, not an apples-to-apples comparison.
 On repetitive editing work rem5 reaches 236-244 tok/s via ngram speculative
 decoding. MLX could not be measured on this 32 GB machine (out of memory).
+The combined PLE Q8 + MTP + ngram production configuration has not been
+re-measured for top-1 agreement yet.
