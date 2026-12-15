@@ -47,3 +47,11 @@ On repetitive editing work rem5 reaches 236-244 tok/s via ngram speculative
 decoding. MLX could not be measured on this 32 GB machine (out of memory).
 The combined PLE Q8 + MTP + ngram production configuration has not been
 re-measured for top-1 agreement yet.
+
+## Related repositories
+
+- [local-factory-for-mac](https://github.com/jc58fwv8ds-hash/local-factory-for-mac) — local AI development tool
+- [rem5-serve](https://github.com/jc58fwv8ds-hash/rem5-serve) — inference server for Qwen4-35B-A3B on Apple M5
+- [m5-isa-tools](https://github.com/jc58fwv8ds-hash/m5-isa-tools) — M5 GPU instruction-set analysis tools
+- [factory-reports](https://github.com/jc58fwv8ds-hash/factory-reports) — development reports, including failures
+- [llama.cpp fork (rem5 branch)](https://github.com/jc58fwv8ds-hash/llama.cpp/tree/rem5) — M5-optimized inference engine source
