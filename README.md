@@ -16,3 +16,29 @@ Model files are not included: `~/Models/qwen4-35b-a3b-uncensored/Qwen4-35B-A3B-U
 `mmproj-Qwen4-35B-A3B-F16.gguf`.
 
 License: MIT, as llama.cpp (see `LICENSE`).
+
+## Where rem5 stands (measured on M5, 32 GB)
+
+Speed alone is misleading: the faster entries below run a censored official
+checkpoint or a more aggressive quantization. rem5 runs the uncensored
+checkpoint at near-lossless accuracy (top-1 agreement 98.92%).
+
+```mermaid
+xychart-beta
+    title "Decode speed, normal tasks (tok/s, higher is faster)"
+    x-axis ["Imprint*", "Splash*", "rem5 (uncensored)"]
+    y-axis "tok/s" 0 --> 180
+    bar [164, 74.6, 40]
+```
+
+```mermaid
+xychart-beta
+    title "Accuracy, top-1 agreement (%, higher is better)"
+    x-axis ["rem5"]
+    y-axis "%" 85 --> 100
+    bar [98.92]
+```
+
+\* Different checkpoint / quantization, not an apples-to-apples comparison.
+On repetitive editing work rem5 reaches 236-244 tok/s via ngram speculative
+decoding. MLX could not be measured on this 32 GB machine (out of memory).
