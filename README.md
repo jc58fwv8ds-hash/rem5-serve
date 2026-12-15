@@ -39,14 +39,13 @@ that conditions differ):
 |---|---|---|
 | rem5 | Uncensored, PLE Q8 | 98.92% |
 | rem5 + ngram | Uncensored, pre-Q8 | 97.22% |
+| rem5 production (PLE Q8 + MTP + ngram) | Uncensored | 99.22% (384/387, teacher-forced vs no-speculation, 2026-12-15) |
 | Imprint* | Censored official, aggressive quantization | not measured on this basis |
 | Splash* | Different checkpoint | not measured on this basis |
 
 \* Different checkpoint / quantization, not an apples-to-apples comparison.
 On repetitive editing work rem5 reaches 236-244 tok/s via ngram speculative
 decoding. MLX could not be measured on this 32 GB machine (out of memory).
-The combined PLE Q8 + MTP + ngram production configuration has not been
-re-measured for top-1 agreement yet.
 
 ## Related repositories
 
