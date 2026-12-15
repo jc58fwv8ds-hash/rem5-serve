@@ -32,17 +32,15 @@ xychart-beta
     bar [110, 74.6, 40]
 ```
 
-Accuracy is only charted where it was measured on the same basis
-(top-1 agreement). No comparable figure was measured for Imprint or
-Splash, so they are not ranked here.
+Accuracy, on the same basis as speed (three entries, with the same caveat
+that conditions differ):
 
-```mermaid
-xychart-beta
-    title "Accuracy, top-1 agreement (%, higher is better)"
-    x-axis ["rem5 PLE Q8", "rem5 + ngram (pre-Q8)"]
-    y-axis "%" 0 --> 100
-    bar [98.92, 97.22]
-```
+| Engine | Checkpoint | Top-1 agreement |
+|---|---|---|
+| rem5 | Uncensored, PLE Q8 | 98.92% |
+| rem5 + ngram | Uncensored, pre-Q8 | 97.22% |
+| Imprint* | Censored official, aggressive quantization | not measured on this basis |
+| Splash* | Different checkpoint | not measured on this basis |
 
 \* Different checkpoint / quantization, not an apples-to-apples comparison.
 On repetitive editing work rem5 reaches 236-244 tok/s via ngram speculative
